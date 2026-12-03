@@ -14,7 +14,7 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
 .hero h1{font-size:64px;line-height:72px;margin:0 0 24px}
 .hero-sub{color:#cfcfcc;margin:0 0 32px}
 .hero-art{background:#17181c;border:1px solid #2a2b30;padding:0 0 18px;text-align:center}
-.hero-photo{display:block;width:100%;height:auto;aspect-ratio:1280/853;object-fit:cover}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:940/550;object-fit:cover}
 .hero-art svg{width:100%;max-width:360px;height:auto}
 .hero-art .concept-note{margin:12px 0 0;letter-spacing:.04em;text-transform:none;font-size:11px}
 .hero-art p{font-size:10px;letter-spacing:.24em;color:var(--grey);margin:18px 0 0}
@@ -70,7 +70,7 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
   .hero{padding:64px 0}
   .hero-grid,.ritual-grid,.keep-grid{grid-template-columns:1fr;gap:40px}
   .hero h1{font-size:52px;line-height:60px}
-  .hero-photo{aspect-ratio:900/590}
+  .hero-photo{aspect-ratio:840/415}
   .cards{grid-template-columns:repeat(3,1fr);gap:16px}
   .statement{padding:80px 0 48px}
   .ritual-arch{max-width:220px}
