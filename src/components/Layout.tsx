@@ -7,7 +7,7 @@ import { announce, useBag } from '../state/bag'
 export default function Layout() {
   const { pathname } = useLocation()
   const { message } = useBag()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => { window.scrollTo(0, 0); announce('') }, [pathname])
   useEffect(() => {
     if (!message) return
     const t = window.setTimeout(() => announce(''), 5000)
