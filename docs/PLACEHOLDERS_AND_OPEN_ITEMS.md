@@ -2,6 +2,7 @@
 
 ## Placeholders
 - Product visuals: hand-drawn SVG silhouettes, labelled as placeholders on the product page. Not approved art.  One image per product; no invented detail views.
+- Home hero photograph: AI-generated concept imagery, produced by the project owner in ChatGPT. The women and products are not real; the products shown are not the final designs. Labelled on the page as "Concept imagery. Not real people or products." Replace with a real shoot before any real launch.
 - Demo prices: $18 / $22 / $20, labelled "demo price". Chosen here, not from the brief.
 - Logo: text wordmark in EB Garamond. Logo explorations are in src/assets/explorations-not-final and are not used.
 - Copy: home, shop, story and product wording is working copy. Tagline OWN YOUR PRESENCE is not copy-approved.
