@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Stub from './pages/Stub'
+import Home from './pages/Home'
 import { bySlug } from './data/products'
 import { useParams } from 'react-router-dom'
 
@@ -14,7 +15,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Stub title="Home" note="Home and the temple intro arrive in step 3." />} />
+        <Route index element={<Home />} />
         <Route path="shop" element={<Stub title="The Collection" note="Shop arrives in step 4." />} />
         <Route path="products/:slug" element={<ProductStub />} />
         <Route path="our-story" element={<Stub title="Our Story" note="Arrives in step 6." />} />
