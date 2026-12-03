@@ -71,7 +71,6 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
   .hero h1{font-size:52px;line-height:60px}
   .hero-art{margin:0 -32px}
   .art-label,.hero-art .concept-note{padding:0 32px}
-  .hero-photo{aspect-ratio:840/415}
   .cards{grid-template-columns:repeat(3,1fr);gap:16px}
   .statement{padding:80px 0 48px}
   .ritual-arch{max-width:220px}
