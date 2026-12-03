@@ -1,6 +1,6 @@
 # TISETHOR QA report
 
-Automated run: 100 checks, 100 pass, 0 page or console errors (Playwright + axe-core, Chromium).
+Automated run: 103 checks, 103 pass, 0 page or console errors (Playwright + axe-core, Chromium).
 
 ## Responsive (1440 / 768 / 390)
 - Every route rendered at all three widths with no horizontal overflow (/, /shop, 3 product pages, /our-story, /bag, /checkout, /order-confirmation, 404).
@@ -13,7 +13,7 @@ Automated run: 100 checks, 100 pass, 0 page or console errors (Playwright + axe-
 - Bag persists across routes and refresh (sessionStorage); empty and populated states are exclusive.
 - Checkout: empty bag redirects to /bag; submit with empty fields shows an error summary (focused) and 5 inline errors; bad email message checked; no card fields exist; valid sample data goes to confirmation; bag is cleared after the demo order.
 - Confirmation states "This is a frontend simulation. No real order was placed." and shows TS-DEMO-001 as a demo reference.
-- Gallery next/previous wrap; thumbnails select; swipe handler present (touch swipe not exercised in automation).
+- Each product shows its one real placeholder image. The gallery component supports several images and hides arrows and thumbnails when there is only one; the multi-image mode is no longer used and not tested.
 
 ## Accessibility
 - axe-core WCAG 2.0/2.1/2.2 A and AA rules: 0 violations on all routes at 1440 and 390, including populated bag and checkout with errors. First run found grey eyebrow and price captions below 4.5:1; fixed by darkening to #5F5E5C.
@@ -26,3 +26,6 @@ Automated run: 100 checks, 100 pass, 0 page or console errors (Playwright + axe-
 
 ## Temple intro
 - Skip button (focused on load), Escape, auto-end at 6 s, once per session, only mounts on Home.
+
+## Review v1.1 follow-up
+See docs/REVIEW_V1_1_CHECK.md.

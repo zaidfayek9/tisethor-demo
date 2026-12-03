@@ -28,7 +28,10 @@ export default function Header() {
           <NavLink to="/bag" className="bag-link">BAG <span aria-hidden="true">({count})</span><span className="sr-only"> , {count} items</span></NavLink>
         </nav>
         <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen((o) => !o)}>
-          {open ? 'CLOSE' : 'MENU'}
+          <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.2">
+            {open ? <path d="M2 1l12 10M14 1L2 11" /> : <path d="M0 1h16M0 6h16M0 11h16" />}
+          </svg>
+          <span>{open ? 'CLOSE' : 'MENU'}</span>
         </button>
       </div>
     </header>

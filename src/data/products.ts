@@ -23,8 +23,6 @@ export const products: Product[] = [
     care: 'Concept notes only. No formula, ingredient or performance claims are made on this site.',
     images: [
       { alt: 'Placeholder silhouette of a slim black eyeliner pencil on a stone stage', stage: 'full' },
-      { alt: 'Placeholder close view of the pencil tip and silver band', stage: 'detail' },
-      { alt: 'Placeholder pencil beside the lip crayon to show relative width', stage: 'scale' },
     ],
   },
   {
@@ -39,8 +37,6 @@ export const products: Product[] = [
     care: 'Concept notes only. No formula, ingredient or performance claims are made on this site.',
     images: [
       { alt: 'Placeholder silhouette of a wide black lip crayon with a muted tip', stage: 'full' },
-      { alt: 'Placeholder close view of the crayon tip and silver band', stage: 'detail' },
-      { alt: 'Placeholder crayon beside the eyeliner pencil to show relative width', stage: 'scale' },
     ],
   },
   {
@@ -55,8 +51,6 @@ export const products: Product[] = [
     care: 'Concept notes only. No formula, ingredient or performance claims are made on this site.',
     images: [
       { alt: 'Placeholder silhouette of a black mascara tube with a silver cap', stage: 'full' },
-      { alt: 'Placeholder close view of the mascara cap and wand', stage: 'detail' },
-      { alt: 'Placeholder mascara beside the two pencils to show the different format', stage: 'scale' },
     ],
   },
 ]

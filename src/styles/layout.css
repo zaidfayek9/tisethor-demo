@@ -8,20 +8,20 @@ a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip-link{position:absolute;left:16px;top:-60px;background:var(--ivory);color:var(--obsidian);padding:12px 16px;z-index:100}
 .skip-link:focus{top:8px}
-.eyebrow{font-size:11px;line-height:16px;letter-spacing:.2em;color:#5f5e5c;margin:0 0 16px}
+.eyebrow{font-size:11px;line-height:16px;letter-spacing:.2em;color:var(--grey-text);margin:0 0 16px}
 .site-header{background:var(--obsidian);color:var(--ivory);border-bottom:1px solid #2a2b30;position:sticky;top:0;z-index:50}
 .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:72px}
 .wordmark{font-size:22px;letter-spacing:.28em;text-decoration:none;margin:0}
 .nav{display:flex;gap:40px}
 .nav a{font-size:11px;letter-spacing:.2em;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
 .nav a:hover,.nav a.active{border-bottom-color:var(--silver)}
-.menu-btn{display:none;background:none;border:1px solid #4a4b50;color:var(--ivory);font:inherit;font-size:11px;letter-spacing:.2em;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+.menu-btn{display:none;gap:10px;background:none;border:1px solid #4a4b50;color:var(--ivory);font:inherit;font-size:11px;letter-spacing:.2em;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
 main{min-height:60vh;outline:none}
 .stub{padding-top:88px;padding-bottom:112px}
 .stub h1{font-size:64px;line-height:72px;margin:0 0 16px}
 .site-footer{background:var(--obsidian);color:var(--ivory)}
 .footer-inner{display:grid;grid-template-columns:1fr auto;gap:32px;padding-top:48px;padding-bottom:48px}
-.footer-inner .tagline{font-size:10px;letter-spacing:.24em;color:var(--silver);margin:8px 0 0}
+.footer-inner .tagline{font-size:10px;letter-spacing:.24em;color:var(--grey);margin:8px 0 0}
 .footer-inner nav{display:flex;gap:32px;align-items:start}
 .footer-inner nav a{font-size:11px;letter-spacing:.2em;text-decoration:none;padding:8px 0}
 .demo-note{grid-column:1/-1;color:#b4b3b0;font-size:12px;line-height:20px;max-width:640px;margin:0;border-top:1px solid #2a2b30;padding-top:24px}
@@ -40,5 +40,5 @@ main{min-height:60vh;outline:none}
   .stub{padding-top:56px;padding-bottom:72px}
   .stub h1{font-size:42px;line-height:48px}
   .footer-inner{grid-template-columns:1fr}
-  .footer-inner nav{flex-wrap:wrap;gap:8px 24px}
+  .footer-inner nav{flex-wrap:wrap;gap:16px 24px}
 }

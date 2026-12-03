@@ -1,7 +1,7 @@
 # Placeholders, deviations and unfinished work
 
 ## Placeholders
-- Product visuals: hand-drawn SVG silhouettes, labelled as placeholders on the product page. Not approved art. Three gallery views per product (full, detail, size comparison) are the same silhouette re-framed.
+- Product visuals: hand-drawn SVG silhouettes, labelled as placeholders on the product page. Not approved art.  One image per product; no invented detail views.
 - Demo prices: $18 / $22 / $20, labelled "demo price". Chosen here, not from the brief.
 - Logo: text wordmark in EB Garamond. Logo explorations are in src/assets/explorations-not-final and are not used.
 - Copy: home, shop, story and product wording is working copy. Tagline OWN YOUR PRESENCE is not copy-approved.

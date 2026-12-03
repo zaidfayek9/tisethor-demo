@@ -19,9 +19,7 @@ for (const [w,h] of W){
   await p.goto(U+'/checkout'); await p.waitForSelector('h1'); ok(`${w} checkout empty -> /bag`, p.url().endsWith('/bag'))
   await p.goto(U+'/order-confirmation'); await shot('confirmation-none')
   await p.goto(U+'/products/lip-crayon'); await shot('product')
-  // gallery
-  await p.click('[aria-label="Next image"]'); ok(`${w} gallery next`, (await p.textContent('.g-count')).startsWith('2 /'))
-  await p.click('[aria-label="Previous image"]'); await p.click('[aria-label="Previous image"]'); ok(`${w} gallery wraps`, (await p.textContent('.g-count')).startsWith('3 /'))
+  ok(`${w} gallery: single real image, no fake arrows/thumbs`, await p.locator('.g-btn,.thumb').count()===0)
   // qty min
   ok(`${w} decrement disabled at 1`, await p.locator('[aria-label="Decrease quantity"]').isDisabled())
   await p.click('[aria-label="Increase quantity"]'); await p.click('.btn-dark')
@@ -92,6 +90,22 @@ for (const [w,h] of [[1440,900],[390,844]]){
  const box=await p.locator('.menu-btn').boundingBox(); ok('mobile touch target >=44', box.height>=44&&box.width>=44, JSON.stringify(box))
  await p.goto(U+'/products/lip-crayon'); const q=await p.locator('.qty button').first().boundingBox(); ok('qty target >=44', q.height>=44&&q.width>=44)
  // swipe
+ await p.context().close()}
+// checkout keyboard-only
+{const p=await newPage(1440,900); await p.goto(U+'/products/eyeliner-pencil'); await p.waitForSelector('h1'); await p.click('.buy .btn'); await p.goto(U+'/checkout'); await p.waitForSelector('#f-email')
+ await p.focus('#f-email'); await p.keyboard.type('a@example.com'); await p.keyboard.press('Tab'); await p.keyboard.type('Sample Name'); await p.keyboard.press('Tab'); await p.keyboard.type('1 Sample St'); await p.keyboard.press('Tab'); await p.keyboard.type('Cairo'); await p.keyboard.press('Tab'); await p.keyboard.type('12345'); await p.keyboard.press('Tab')
+ ok('keyboard: Tab reaches PLACE DEMO ORDER', await p.evaluate(()=>document.activeElement?.textContent==='PLACE DEMO ORDER'))
+ await p.keyboard.press('Enter'); await p.waitForURL('**/order-confirmation'); ok('keyboard: checkout completes by keyboard', true)
+ await p.context().close()}
+// footer + menu icon + spacing
+{const p=await newPage(390,844); await p.goto(U+'/shop'); await p.waitForSelector('h1')
+ const g=await p.evaluate(()=>{const n=document.querySelector('.footer-inner nav');return [getComputedStyle(n).columnGap,getComputedStyle(n).rowGap,[...n.children].map(a=>a.textContent)]})
+ ok('mobile footer has Shop, Our Story, Bag; row gap >=16', g[2].join()==='SHOP,OUR STORY,BAG' && parseInt(g[1])>=16, JSON.stringify(g))
+ ok('menu button has svg icon + text, aria-expanded', await p.locator('.menu-btn svg').count()===1 && (await p.getAttribute('.menu-btn','aria-expanded'))==='false')
+ ok('no Contact link anywhere', !(await p.textContent('footer')).toLowerCase().includes('contact'))
+ await p.goto(U+'/products/lash-mascara'); await p.waitForSelector('h1')
+ const gap=await p.evaluate(()=>{const b=document.querySelector('.buy').getBoundingClientRect();const n=document.querySelector('.buy').nextElementSibling.getBoundingClientRect();return n.top-b.bottom})
+ ok('>=24px below ADD TO BAG row', gap>=24, String(gap))
  await p.context().close()}
 // reduced motion: no animations on intro
 {const c=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro')

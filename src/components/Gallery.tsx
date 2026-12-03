@@ -26,17 +26,21 @@ export default function Gallery({ product }: { product: Product }) {
         <div role="img" aria-label={product.images[i].alt} className="gallery-img">
           <ProductArt slug={product.slug} view={product.images[i].stage} />
         </div>
-        <button type="button" className="g-btn g-prev" onClick={() => go(-1)} aria-label="Previous image">←</button>
-        <button type="button" className="g-btn g-next" onClick={() => go(1)} aria-label="Next image">→</button>
-        <p className="g-count" aria-live="polite">{i + 1} / {n} · {labels[i]}</p>
+        {n > 1 && (
+          <>
+            <button type="button" className="g-btn g-prev" onClick={() => go(-1)} aria-label="Previous image">←</button>
+            <button type="button" className="g-btn g-next" onClick={() => go(1)} aria-label="Next image">→</button>
+            <p className="g-count" aria-live="polite">{i + 1} / {n} · {labels[i]}</p>
+          </>
+        )}
       </div>
-      <div className="thumbs">
+      {n > 1 && <div className="thumbs">
         {product.images.map((im, k) => (
           <button key={k} type="button" className="thumb" aria-label={`Show image ${k + 1}: ${labels[k]}`} aria-pressed={k === i} onClick={() => setI(k)}>
             <ProductArt slug={product.slug} view={im.stage} />
           </button>
         ))}
-      </div>
+      </div>}
       <p className="placeholder-note">Placeholder imagery. Final product visuals are not approved.</p>
     </div>
   )
