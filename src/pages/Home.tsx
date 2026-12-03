@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arch from '../components/Arch'
+import HeroPhoto from '../components/HeroPhoto'
 import ProductArt from '../components/ProductArt'
 import TempleIntro, { introAlreadySeen } from '../components/TempleIntro'
 import { money, products } from '../data/products'
@@ -19,7 +20,7 @@ export default function Home() {
             <p className="hero-sub">Considered essentials for a personal beauty ritual.</p>
             <Link to="/shop" className="btn btn-light">EXPLORE THE COLLECTION</Link>
           </div>
-          <div className="hero-art"><Arch /><p>FORM / SPACE / PRESENCE</p></div>
+          <div className="hero-art"><HeroPhoto /><p>FORM / SPACE / PRESENCE</p></div>
         </div>
       </section>
 
