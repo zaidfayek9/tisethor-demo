@@ -20,7 +20,7 @@ export default function Home() {
             <p className="hero-sub">Considered essentials for a personal beauty ritual.</p>
             <Link to="/shop" className="btn btn-light">EXPLORE THE COLLECTION</Link>
           </div>
-          <div className="hero-art"><HeroPhoto /><p className="concept-note">Concept imagery. Not real people or products.</p><p>FORM / SPACE / PRESENCE</p></div>
+          <div className="hero-art"><p className="art-label">FORM / SPACE / PRESENCE</p><HeroPhoto /><p className="concept-note">Concept imagery. Not real people or products.</p></div>
         </div>
       </section>
 

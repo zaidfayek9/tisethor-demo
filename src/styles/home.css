@@ -9,15 +9,14 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
 .btn-light{background:var(--ivory);color:var(--obsidian)}
 .btn-light:hover{background:#fff}
 .text-link{font-size:11px;letter-spacing:.2em;text-decoration:none;display:inline-block;padding:12px 0;border-bottom:1px solid currentColor;line-height:16px}
-.hero{background:var(--obsidian);color:var(--ivory);padding:88px 0}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero{background:var(--obsidian);color:var(--ivory);padding:88px 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
 .hero h1{font-size:64px;line-height:72px;margin:0 0 24px}
 .hero-sub{color:#cfcfcc;margin:0 0 32px}
-.hero-art{background:#17181c;border:1px solid #2a2b30;padding:0 0 18px;text-align:center}
+.hero-art{margin-right:calc(-1 * (max(0px,(100vw - 1280px) / 2) + 48px));text-align:left}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:940/550;object-fit:cover}
-.hero-art svg{width:100%;max-width:360px;height:auto}
-.hero-art .concept-note{margin:12px 0 0;letter-spacing:.04em;text-transform:none;font-size:11px}
-.hero-art p{font-size:10px;letter-spacing:.24em;color:var(--grey);margin:18px 0 0}
+.art-label{font-size:10px;letter-spacing:.24em;color:var(--grey);margin:0 0 16px}
+.hero-art .concept-note{font-size:11px;letter-spacing:.04em;color:var(--grey);margin:12px 0 0}
 .statement{padding:112px 0 64px}
 .statement h2{text-align:center}
 .collection{padding:48px 0 112px}
@@ -70,6 +69,8 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
   .hero{padding:64px 0}
   .hero-grid,.ritual-grid,.keep-grid{grid-template-columns:1fr;gap:40px}
   .hero h1{font-size:52px;line-height:60px}
+  .hero-art{margin:0 -32px}
+  .art-label,.hero-art .concept-note{padding:0 32px}
   .hero-photo{aspect-ratio:840/415}
   .cards{grid-template-columns:repeat(3,1fr);gap:16px}
   .statement{padding:80px 0 48px}
@@ -80,6 +81,8 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
   h2,.ritual h2{font-size:32px;line-height:39px}
   .hero{padding:48px 0}
   .hero h1{font-size:42px;line-height:48px}
+  .hero-art{margin:0 -20px}
+  .art-label,.hero-art .concept-note{padding:0 20px}
   .btn{width:100%}
   .cards{grid-template-columns:1fr;gap:40px}
   .card-stage{aspect-ratio:4/3.6}
