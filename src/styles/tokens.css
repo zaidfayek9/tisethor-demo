@@ -1,0 +1,11 @@
+:root {
+  --obsidian: #101114;
+  --ivory: #f4f3ef;
+  --grey: #92918f;
+  --silver: #c9c9d2;
+  --warm-stone: #e8e5de;
+  --paper: #faf9f6;
+  --font-display: 'EB Garamond', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+body { margin: 0; background: var(--ivory); color: var(--obsidian); font-family: var(--font-ui); }
