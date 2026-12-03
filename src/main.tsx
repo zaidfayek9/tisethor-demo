@@ -8,6 +8,7 @@ import '@fontsource/inter/500.css'
 import './styles/tokens.css'
 import './styles/layout.css'
 import './styles/home.css'
+import './styles/pages.css'
 import App from './App'
 import { BagProvider } from './state/bag'
 

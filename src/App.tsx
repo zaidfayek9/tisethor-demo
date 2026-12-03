@@ -1,28 +1,26 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import Stub from './pages/Stub'
 import Home from './pages/Home'
-import { bySlug } from './data/products'
-import { useParams } from 'react-router-dom'
-
-function ProductStub() {
-  const { slug } = useParams()
-  const p = bySlug(slug)
-  return p ? <Stub title={p.name} note={`${p.descriptor} Product page arrives in step 4.`} /> : <Stub title="Page not found" note="This page does not exist." />
-}
+import Shop from './pages/Shop'
+import Product from './pages/Product'
+import Story from './pages/Story'
+import Bag from './pages/Bag'
+import Checkout from './pages/Checkout'
+import Confirmation from './pages/Confirmation'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="shop" element={<Stub title="The Collection" note="Shop arrives in step 4." />} />
-        <Route path="products/:slug" element={<ProductStub />} />
-        <Route path="our-story" element={<Stub title="Our Story" note="Arrives in step 6." />} />
-        <Route path="bag" element={<Stub title="The Bag" note="Arrives in step 5." />} />
-        <Route path="checkout" element={<Stub title="Checkout" note="Arrives in step 5." />} />
-        <Route path="order-confirmation" element={<Stub title="Order Confirmation" note="Arrives in step 6." />} />
-        <Route path="*" element={<Stub title="Page not found" note="This page does not exist." />} />
+        <Route path="shop" element={<Shop />} />
+        <Route path="products/:slug" element={<Product />} />
+        <Route path="our-story" element={<Story />} />
+        <Route path="bag" element={<Bag />} />
+        <Route path="checkout" element={<Checkout />} />
+        <Route path="order-confirmation" element={<Confirmation />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

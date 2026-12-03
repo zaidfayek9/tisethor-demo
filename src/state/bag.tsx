@@ -30,7 +30,7 @@ function load(): BagLine[] {
 export function BagProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<BagLine[]>(load)
   const [message, setMessage] = useState('')
-  const [order, setOrder] = useState<Order | null>(null)
+  const [order, setOrder] = useState<Order | null>(() => { try { return JSON.parse(sessionStorage.getItem(KEY + '-order') || 'null') } catch { return null } })
 
   // Persistence choice: sessionStorage, so a refresh keeps the demo bag and closing the tab clears it.
   useEffect(() => { try { sessionStorage.setItem(KEY, JSON.stringify(lines)) } catch { /* storage unavailable */ } }, [lines])
@@ -47,7 +47,9 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const remove = useCallback((slug: string) => setLines((ls) => ls.filter((l) => l.slug !== slug)), [])
   const clear = useCallback(() => setLines([]), [])
   const placeOrder = useCallback(() => {
-    setOrder({ ref: 'TS-DEMO-001', lines })
+    const o = { ref: 'TS-DEMO-001', lines }
+    setOrder(o)
+    try { sessionStorage.setItem(KEY + '-order', JSON.stringify(o)) } catch { /* ignore */ }
     setLines([])
   }, [lines])
 
