@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import ProductArt from '../components/ProductArt'
 import Qty from '../components/Qty'
+import RemoveButton from '../components/RemoveButton'
 import { bySlug, money } from '../data/products'
 import { announce, useBag } from '../state/bag'
 
@@ -36,7 +37,7 @@ export default function Bag() {
                   <p className="muted">{money(p.demoPrice)} each (demo)</p>
                   <div className="bag-actions">
                     <Qty value={qty} onChange={(n) => setQty(p.slug, n)} label={`Quantity for ${p.name}`} />
-                    <button type="button" className="text-link btn-reset" onClick={() => { remove(p.slug); announce(`${p.name} removed from your bag.`); heading.current?.focus() }}>REMOVE<span className="sr-only"> {p.name}</span></button>
+                    <RemoveButton name={p.name} onRemove={() => { remove(p.slug); announce(`${p.name} removed from your bag.`); heading.current?.focus() }} />
                   </div>
                 </div>
                 <p className="line-price">{money(p.demoPrice * qty)}</p>
