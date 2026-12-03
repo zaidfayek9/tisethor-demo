@@ -14,7 +14,7 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
 .hero h1{font-size:64px;line-height:72px;margin:0 0 24px}
 .hero-sub{color:#cfcfcc;margin:0 0 32px}
 .hero-art{margin-right:calc(-1 * (max(0px,(100vw - 1280px) / 2) + 48px));text-align:left}
-.hero-photo{display:block;width:100%;height:auto;aspect-ratio:1280/853;object-fit:cover}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:1280/720;object-fit:cover}
 .art-label{font-size:10px;letter-spacing:.24em;color:var(--grey);margin:0 0 16px}
 .hero-art .concept-note{font-size:11px;letter-spacing:.04em;color:var(--grey);margin:12px 0 0}
 .statement{padding:112px 0 64px}
