@@ -1,7 +1,8 @@
-import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// Served from https://zaidfayek9.github.io/tisethor-demo/ on GitHub Pages.
 export default defineConfig({
+  base: '/tisethor-demo/',
   plugins: [react()],
 })

@@ -12,7 +12,7 @@ Stack: React + TypeScript + Vite, React Router (added in step 2), plain CSS with
 
 ## Layout
 - docs/brief: the supplied brief (strategy, UX spec, design system), reference only
-- public/design-reference: supplied SVG wireframes and hi-fi screens, reference only
+- docs/design-reference: supplied SVG wireframes and hi-fi screens, reference only
 - src/assets/explorations-not-final: logo explorations, NOT approved artwork
 - src/{components,pages,data,state,styles}: implementation, filled step by step
 
@@ -34,6 +34,6 @@ Stack: React + TypeScript + Vite, React Router (added in step 2), plain CSS with
 
 ## Tests
     npm run build
-    node qa/serve.mjs &        # static server on :4173 (serves dist, SPA fallback)
+    node qa/serve.mjs &        # local check only: serves dist at / (build with base "/" for this)
     node qa/qa.mjs             # Playwright flow, keyboard, axe (WCAG 2.2 A/AA), responsive checks
 Results and screenshots: docs/QA_REPORT.md.

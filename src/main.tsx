@@ -14,7 +14,7 @@ import { BagProvider } from './state/bag'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <BagProvider>
         <App />
       </BagProvider>
