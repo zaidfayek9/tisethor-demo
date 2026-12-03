@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PaymentMarks from './PaymentMarks'
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -13,6 +14,7 @@ export default function Footer() {
           <Link to="/bag">BAG</Link>
         </nav>
         <p className="demo-note">TISETHOR is a fictional brand. This website is a frontend simulation. No payment is taken and no real order is placed. Prices are demo values.</p>
+        <PaymentMarks />
       </div>
     </footer>
   )
