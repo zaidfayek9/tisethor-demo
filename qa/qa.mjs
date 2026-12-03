@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import fs from 'fs'
 const axeSrc = fs.readFileSync('../node_modules/axe-core/axe.min.js','utf8')
 const out='/downloads/tisethor/shots/final'; fs.mkdirSync(out,{recursive:true})
-const U='http://localhost:4173'
+const U='http://localhost:4173/tisethor-demo'
 const b=await chromium.launch()
 const res=[]; const ok=(n,c,x='')=>{res.push([c?'PASS':'FAIL',n,x]);}
 const errs=[]
@@ -38,7 +38,7 @@ for (const [w,h] of W){
   ok(`${w} total recalc 86`, (await p.textContent('.summary')).includes('$86.00'))
   for(let k=0;k<6;k++) await p.evaluate(()=>document.querySelector('.bag-item [aria-label="Decrease quantity"]').click())
   ok(`${w} qty never below 1`, (await p.locator('.bag-item').first().locator('output').textContent())==='1')
-  await p.locator('.bag-item').nth(1).getByRole('button',{name:/REMOVE/}).click()
+  await p.locator('.bag-item').nth(1).getByRole('button',{name:/REMOVE/}).click(); await p.waitForTimeout(900)
   ok(`${w} remove works`, await p.locator('.bag-item').count()===1)
   await p.getByRole('link',{name:'PROCEED TO CHECKOUT'}).click()
   // validation

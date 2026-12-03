@@ -53,10 +53,17 @@ export default function TempleIntro({ onFinish }: { onFinish: () => void }) {
           <path d="M176 252 V150 A24 24 0 0 1 224 150 V252" pathLength={1} />
           <path d="M184 252 V152 A16 16 0 0 1 216 152 V252" pathLength={1} />
         </g>
+        <defs>
+          <linearGradient id="door-light" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#F4F3EF" stopOpacity="0" />
+            <stop offset=".5" stopColor="#F4F3EF" stopOpacity="1" />
+            <stop offset="1" stopColor="#F4F3EF" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <rect className="door-glow" x="193" y="152" width="14" height="100" fill="url(#door-light)" />
         <g className="t-door">
           <rect className="door-l" x="176" y="150" width="24" height="102" fill="#0b0b0e" />
           <rect className="door-r" x="200" y="150" width="24" height="102" fill="#0b0b0e" />
-          <path className="door-glow" d="M200 150 V252" stroke="#F4F3EF" strokeWidth="0" />
         </g>
       </svg>
       <p className="intro-word">TISETHOR</p>
