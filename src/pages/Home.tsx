@@ -1,4 +1,4 @@
-import KeepsakeBoxMotion from '../components/KeepsakeBoxMotion'
+import keepsakeOpen from '../assets/tisethor/packaging/keepsake-box-open.jpg'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arch from '../components/Arch'
@@ -76,7 +76,12 @@ export default function Home() {
           </div>
           <div className="keep-tiles">
             <div className="tile image-tile kb-tile">
-              <KeepsakeBoxMotion />
+              <img
+                src={keepsakeOpen}
+                alt="Concept image of the open keepsake presentation box with the three cosmetic objects inside."
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="tile image-tile">
               <img

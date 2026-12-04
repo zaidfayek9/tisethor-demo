@@ -3,7 +3,7 @@
 ## Placeholders
 - Product visuals: AI-generated concept photographs (3 eyeliner, 2 lip crayon, 3 mascara images), labelled on each product page as concept imagery, not manufactured products. Not approved product design or photography; replace with real photography before any launch.
 - Keepsake imagery on home (open and closed presentation box, embroidered handkerchief): AI-generated concept imagery, labelled in copy as a concept not available to order.
-- Lip crayon and keepsake box motion: short, slow, once per page view, built from the generated images; both are hidden or static with prefers-reduced-motion. Need design approval. The lip crayon image shows a lipstick bullet, which does not match the name "Lip Crayon"; confirm with the owner.
+- Lip crayon motion: short, slow, once per page view, built from the generated image; absent with prefers-reduced-motion. Needs design approval. The lip crayon image shows a lipstick bullet, which does not match the name "Lip Crayon"; confirm with the owner.
 - Home hero photograph: AI-generated concept imagery, produced by the project owner in ChatGPT. The women and products are not real; the products shown are not the final designs. Labelled on the page as "Concept imagery. Not real people or products." Replace with a real shoot before any real launch.
 - Demo prices: $18 / $22 / $20, labelled "demo price". Chosen here, not from the brief.
 - Logo: text wordmark in EB Garamond. Logo explorations are in src/assets/explorations-not-final and are not used.

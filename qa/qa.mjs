@@ -117,10 +117,10 @@ for (const [w,h] of [[1440,900],[390,844]]){
 {const c=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro')
  const an=await p.evaluate(()=>getComputedStyle(document.querySelector('.t-lines line')).animationName); ok('reduced motion: line animation off', an==='none', an)
  await c.close()}
-// reduced motion: no lip crayon overlay, keepsake shows open box
+// reduced motion: no lip crayon overlay; keepsake is static
 {const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const p=await c.newPage(); await p.addInitScript(()=>sessionStorage.setItem('tisethor-intro-seen','1'))
  await p.goto(U+'/products/lip-crayon'); await p.waitForSelector('h1'); ok('reduced motion: no lip crayon overlay', await p.locator('.lc-overlay').count()===0)
- await p.goto(U+'/'); await p.waitForSelector('.kb-tile'); ok('reduced motion: keepsake shows static open box', await p.locator('.kb-closed').count()===0 && await p.locator('.kb-tile img').count()===1)
+ await p.goto(U+'/'); await p.waitForSelector('.kb-tile'); ok('keepsake shows one static open-box image', await p.locator('.kb-tile img').count()===1)
  await c.close()}
 // intro behaviour
 {const c=await b.newContext({viewport:{width:1440,height:900}}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro'); ok('intro shows first visit', true)
