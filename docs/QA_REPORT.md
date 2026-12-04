@@ -14,7 +14,7 @@ Automated run: 117 checks, 117 pass, 0 page or console errors (Playwright + axe-
 - Checkout: empty bag redirects to /bag; submit with empty fields shows an error summary (focused) and 5 inline errors; bad email message checked; no card fields exist; valid sample data goes to confirmation; bag is cleared after the demo order.
 - Confirmation states "This is a frontend simulation. No real order was placed." and shows TS-DEMO-001 as a demo reference.
 - Product galleries: eyeliner 3 photos, lip crayon 2, mascara 3. Arrows, counter and thumbnails select images (checked on lip crayon; thumb count checked on eyeliner). The gallery stage uses the page surface colour, with one image area per page.
-- Lip crayon motion plays inside the gallery stage and returns to the front photo. The keepsake open-box image on home is static (a box reveal was tried and dropped because the two photographs do not match). With prefers-reduced-motion the lip crayon overlay is absent (checked). Lip crayon motion frames were checked by screenshot, not by a person watching it live.
+- Lip crayon motion plays inside the gallery stage and returns to the front photo. The two keepsake tiles on home (full keepsake set and handkerchief) are static, side by side (a box reveal was tried and dropped because the two photographs do not match). With prefers-reduced-motion the lip crayon overlay is absent (checked). Lip crayon motion frames were checked by screenshot, not by a person watching it live.
 
 ## Accessibility
 - axe-core WCAG 2.0/2.1/2.2 A and AA rules: 0 violations on all routes at 1440 and 390, including populated bag and checkout with errors. First run found grey eyebrow and price captions below 4.5:1; fixed by darkening to #5F5E5C.

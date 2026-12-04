@@ -120,7 +120,7 @@ for (const [w,h] of [[1440,900],[390,844]]){
 // reduced motion: no lip crayon overlay; keepsake is static
 {const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const p=await c.newPage(); await p.addInitScript(()=>sessionStorage.setItem('tisethor-intro-seen','1'))
  await p.goto(U+'/products/lip-crayon'); await p.waitForSelector('h1'); ok('reduced motion: no lip crayon overlay', await p.locator('.lc-overlay').count()===0)
- await p.goto(U+'/'); await p.waitForSelector('.kb-tile'); ok('keepsake shows one static open-box image', await p.locator('.kb-tile img').count()===1)
+ await p.goto(U+'/'); await p.waitForSelector('.keep-tiles'); ok('keepsake shows two equal keepsake tiles side by side', await p.locator('.keep-tiles .image-tile img').count()===2)
  await c.close()}
 // intro behaviour
 {const c=await b.newContext({viewport:{width:1440,height:900}}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro'); ok('intro shows first visit', true)

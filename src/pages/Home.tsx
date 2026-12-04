@@ -1,4 +1,4 @@
-import keepsakeOpen from '../assets/tisethor/packaging/keepsake-box-open.jpg'
+import keepsakeSet from '../assets/tisethor/packaging/keepsake-set.jpg'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arch from '../components/Arch'
@@ -75,10 +75,10 @@ export default function Home() {
             <p className="muted small">Packaging is a concept and is not available to order.</p>
           </div>
           <div className="keep-tiles">
-            <div className="tile image-tile kb-tile">
+            <div className="tile image-tile">
               <img
-                src={keepsakeOpen}
-                alt="Concept image of the open keepsake presentation box with the three cosmetic objects inside."
+                src={keepsakeSet}
+                alt="Concept keepsake set: an open architectural presentation box with a dark insert holding the three cosmetic objects, the closed box, a brand card and an embroidered handkerchief beside it."
                 loading="lazy"
                 decoding="async"
               />
