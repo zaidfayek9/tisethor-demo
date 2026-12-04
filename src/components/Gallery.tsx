@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react'
 import type { Product } from '../data/products'
-import ProductArt from './ProductArt'
+import LipCrayonMotion from './LipCrayonMotion'
 
 export default function Gallery({ product }: { product: Product }) {
   const [i, setI] = useState(0)
   const n = product.images.length
   const startX = useRef<number | null>(null)
   const go = (d: number) => setI((x) => (x + d + n) % n)
-  const labels = ['Full view', 'Detail view', 'Size comparison']
   return (
     <div className="gallery">
       <div
@@ -23,25 +22,26 @@ export default function Gallery({ product }: { product: Product }) {
           startX.current = null
         }}
       >
-        <div role="img" aria-label={product.images[i].alt} className="gallery-img">
-          <ProductArt slug={product.slug} view={product.images[i].stage} />
+        <div className="gallery-img">
+          <img className="gallery-photo" src={product.images[i].src} alt={product.images[i].alt} decoding="async" />
         </div>
+        {product.slug === 'lip-crayon' && <LipCrayonMotion />}
         {n > 1 && (
           <>
             <button type="button" className="g-btn g-prev" onClick={() => go(-1)} aria-label="Previous image">←</button>
             <button type="button" className="g-btn g-next" onClick={() => go(1)} aria-label="Next image">→</button>
-            <p className="g-count" aria-live="polite">{i + 1} / {n} · {labels[i]}</p>
+            <p className="g-count" aria-live="polite">{i + 1} / {n} · {product.images[i].label}</p>
           </>
         )}
       </div>
       {n > 1 && <div className="thumbs">
         {product.images.map((im, k) => (
-          <button key={k} type="button" className="thumb" aria-label={`Show image ${k + 1}: ${labels[k]}`} aria-pressed={k === i} onClick={() => setI(k)}>
-            <ProductArt slug={product.slug} view={im.stage} />
+          <button key={k} type="button" className="thumb" aria-label={`Show image ${k + 1}: ${im.label}`} aria-pressed={k === i} onClick={() => setI(k)}>
+            <img src={im.src} alt="" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>}
-      <p className="placeholder-note">Placeholder imagery. Final product visuals are not approved.</p>
+      <p className="placeholder-note">Concept imagery. Product designs are illustrative and not manufactured products.</p>
     </div>
   )
 }

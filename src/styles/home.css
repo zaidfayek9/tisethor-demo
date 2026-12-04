@@ -21,9 +21,8 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
 .statement h2{text-align:center}
 .collection{padding:48px 0 112px}
 .cards{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card-stage{display:block;background:var(--warm-stone);border:1px solid #d9d6ce;aspect-ratio:4/4.4;padding:24px}
-.card-stage:hover{background:#e1ded6}
-.product-art{width:100%;height:100%;display:block}
+.card-stage{display:block;background:var(--ivory);aspect-ratio:4/4.4}
+.product-art{width:100%;height:100%;display:block;object-fit:contain}
 .price{font-size:13px;margin:8px 0 0}
 .price span{color:var(--grey-text);font-size:11px;letter-spacing:.08em;margin-left:6px}
 .ritual{background:var(--obsidian);color:var(--ivory);padding:96px 0}
@@ -35,7 +34,9 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
 .keep-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
 .keep-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tile{aspect-ratio:3/4;display:grid;place-items:center;padding:16px}
-.tile.light{background:var(--warm-stone)}
+.tile.image-tile{padding:0;overflow:hidden;aspect-ratio:3/2;display:block}
+.tile.image-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile.light{background:var(--ivory)}
 .tile.light svg{filter:invert(1) brightness(.4)}
 .tile.dark{background:var(--obsidian)}
 .tile svg{width:100%;height:auto}
@@ -89,3 +90,12 @@ h3{font-size:11px;letter-spacing:.2em;font-family:var(--font-ui);font-weight:500
   .ritual,.keepsake{padding:64px 0}
   .intro-skip{top:12px;right:12px}
 }
+
+/* Keepsake box reveal */
+.kb-tile{grid-column:1/-1}
+.kb-motion{position:relative;width:100%;height:100%}
+.kb-motion img{position:absolute;inset:0}
+.kb-closed{opacity:1;transform:scale(1);transform-origin:50% 55%}
+.kb-motion.play .kb-closed{animation:kb-lift 3.2s cubic-bezier(.45,.05,.3,1) 1.2s forwards}
+@keyframes kb-lift{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.035) translateY(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.kb-closed{display:none}}
