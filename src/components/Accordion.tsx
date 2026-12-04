@@ -4,7 +4,7 @@ export default function Accordion({ title, children, defaultOpen = false }: { ti
   const id = useId()
   return (
     <div className="acc">
-      <h3><button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{title}<span aria-hidden="true">{open ? '−' : '+'}</span></button></h3>
+      <h2><button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{title}<span aria-hidden="true">{open ? '−' : '+'}</span></button></h2>
       <div id={id} role="region" aria-label={title} hidden={!open} className="acc-body">{children}</div>
     </div>
   )

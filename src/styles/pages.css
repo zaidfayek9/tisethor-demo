@@ -57,7 +57,7 @@
 .qty output{min-width:40px;text-align:center}
 .accs{margin-top:32px;border-top:1px solid #d9d6ce}
 .acc{border-bottom:1px solid #d9d6ce}
-.acc h3{margin:0}
+.acc h2{margin:0}
 .acc button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;background:none;border:0;font-family:var(--font-ui);font-size:11px;letter-spacing:.2em;cursor:pointer;color:var(--obsidian);text-align:left}
 .acc-body{padding:0 0 20px}
 .acc-body ul{padding-left:18px;margin:0}
