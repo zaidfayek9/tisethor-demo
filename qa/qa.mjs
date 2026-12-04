@@ -1,9 +1,9 @@
 import { chromium } from 'playwright'
 import fs from 'fs'
-const axeSrc = fs.readFileSync('../node_modules/axe-core/axe.min.js','utf8')
-const out='/downloads/tisethor/shots/final'; fs.mkdirSync(out,{recursive:true})
+const axeSrc = fs.readFileSync('node_modules/axe-core/axe.min.js','utf8')
+const out='/tmp/tisethor-qa-shots'; fs.mkdirSync(out,{recursive:true})
 const U='http://localhost:4173/tisethor-demo'
-const b=await chromium.launch()
+const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--no-sandbox']})
 const res=[]; const ok=(n,c,x='')=>{res.push([c?'PASS':'FAIL',n,x]);}
 const errs=[]
 const W=[[1440,900],[768,1024],[390,844]]
@@ -19,7 +19,13 @@ for (const [w,h] of W){
   await p.goto(U+'/checkout'); await p.waitForSelector('h1'); ok(`${w} checkout empty -> /bag`, p.url().endsWith('/bag'))
   await p.goto(U+'/order-confirmation'); await shot('confirmation-none')
   await p.goto(U+'/products/lip-crayon'); await shot('product')
-  ok(`${w} gallery: single real image, no fake arrows/thumbs`, await p.locator('.g-btn,.thumb').count()===0)
+  ok(`${w} lip crayon gallery: 2 photos, 2 thumbs, 2 arrows`, await p.locator('.thumb').count()===2 && await p.locator('.g-btn').count()===2)
+  ok(`${w} one gallery stage image area (no duplicate product)`, await p.locator('.gallery-stage').count()===1)
+  await p.locator('.g-btn').last().click(); await p.waitForTimeout(250)
+  ok(`${w} next arrow selects 2nd thumb`, await p.locator('.thumb').nth(1).getAttribute('aria-pressed')==='true')
+  await p.locator('.thumb').first().click(); ok(`${w} thumb selects 1st photo`, await p.locator('.thumb').first().getAttribute('aria-pressed')==='true')
+  await p.goto(U+'/products/eyeliner-pencil'); ok(`${w} eyeliner gallery: 3 thumbs`, await p.locator('.thumb').count()===3)
+  await p.goto(U+'/products/lip-crayon')
   // qty min
   ok(`${w} decrement disabled at 1`, await p.locator('[aria-label="Decrease quantity"]').isDisabled())
   await p.click('[aria-label="Increase quantity"]'); await p.click('.btn-dark')
@@ -111,9 +117,14 @@ for (const [w,h] of [[1440,900],[390,844]]){
 {const c=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro')
  const an=await p.evaluate(()=>getComputedStyle(document.querySelector('.t-lines line')).animationName); ok('reduced motion: line animation off', an==='none', an)
  await c.close()}
+// reduced motion: no lip crayon overlay, keepsake shows open box
+{const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const p=await c.newPage(); await p.addInitScript(()=>sessionStorage.setItem('tisethor-intro-seen','1'))
+ await p.goto(U+'/products/lip-crayon'); await p.waitForSelector('h1'); ok('reduced motion: no lip crayon overlay', await p.locator('.lc-overlay').count()===0)
+ await p.goto(U+'/'); await p.waitForSelector('.kb-tile'); ok('reduced motion: keepsake shows static open box', await p.locator('.kb-closed').count()===0 && await p.locator('.kb-tile img').count()===1)
+ await c.close()}
 // intro behaviour
 {const c=await b.newContext({viewport:{width:1440,height:900}}); const p=await c.newPage(); await p.goto(U+'/'); await p.waitForSelector('.intro'); ok('intro shows first visit', true)
  await p.click('.intro-skip'); await p.waitForTimeout(900); ok('intro skip', await p.locator('.intro').count()===0); await p.goto(U+'/shop'); await p.goto(U+'/'); ok('intro not replayed', await p.locator('.intro').count()===0); await c.close()}
-fs.writeFileSync('/downloads/tisethor/qa-results.json',JSON.stringify({res,errs},null,1))
+fs.writeFileSync('/tmp/tisethor-qa-results.json',JSON.stringify({res,errs},null,1))
 console.log(res.filter(r=>r[0]==='FAIL').map(r=>r.join(' ')).join('\n')||'no failures'); console.log('total',res.length,'pass',res.filter(r=>r[0]==='PASS').length,'console/page errors',errs)
 await b.close()

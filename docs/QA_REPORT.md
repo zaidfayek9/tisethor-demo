@@ -1,6 +1,6 @@
 # TISETHOR QA report
 
-Automated run: 103 checks, 103 pass, 0 page or console errors (Playwright + axe-core, Chromium).
+Automated run: 117 checks, 117 pass, 0 page or console errors (Playwright + axe-core, Chromium).
 
 ## Responsive (1440 / 768 / 390)
 - Every route rendered at all three widths with no horizontal overflow (/, /shop, 3 product pages, /our-story, /bag, /checkout, /order-confirmation, 404).
@@ -13,7 +13,8 @@ Automated run: 103 checks, 103 pass, 0 page or console errors (Playwright + axe-
 - Bag persists across routes and refresh (sessionStorage); empty and populated states are exclusive.
 - Checkout: empty bag redirects to /bag; submit with empty fields shows an error summary (focused) and 5 inline errors; bad email message checked; no card fields exist; valid sample data goes to confirmation; bag is cleared after the demo order.
 - Confirmation states "This is a frontend simulation. No real order was placed." and shows TS-DEMO-001 as a demo reference.
-- Each product shows its one real placeholder image. The gallery component supports several images and hides arrows and thumbnails when there is only one; the multi-image mode is no longer used and not tested.
+- Product galleries: eyeliner 3 photos, lip crayon 2, mascara 3. Arrows, counter and thumbnails select images (checked on lip crayon; thumb count checked on eyeliner). The gallery stage uses the page surface colour, with one image area per page.
+- Lip crayon motion plays inside the gallery stage and returns to the front photo. Keepsake box reveal plays once on home. With prefers-reduced-motion the lip crayon overlay is absent and the keepsake shows the open box (checked). Motion frames were checked by screenshot, not by a person watching it live.
 
 ## Accessibility
 - axe-core WCAG 2.0/2.1/2.2 A and AA rules: 0 violations on all routes at 1440 and 390, including populated bag and checkout with errors. First run found grey eyebrow and price captions below 4.5:1; fixed by darkening to #5F5E5C.
