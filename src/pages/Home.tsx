@@ -1,3 +1,4 @@
+import KeepsakeBoxMotion from '../components/KeepsakeBoxMotion'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arch from '../components/Arch'
@@ -5,6 +6,7 @@ import HeroPhoto from '../components/HeroPhoto'
 import ProductArt from '../components/ProductArt'
 import TempleIntro, { introAlreadySeen } from '../components/TempleIntro'
 import { money, products } from '../data/products'
+import dressHandkerchief from '../assets/tisethor/packaging/handkerchief.jpg'
 
 export default function Home() {
   const [intro, setIntro] = useState(() => !introAlreadySeen())
@@ -72,9 +74,18 @@ export default function Home() {
             <p className="muted">A reusable presentation box, a brand card and an embroidered fabric handkerchief are explored as part of the concept experience.</p>
             <p className="muted small">Packaging is a concept and is not available to order.</p>
           </div>
-          <div className="keep-tiles" aria-hidden="true">
-            <div className="tile light"><Arch /></div>
-            <div className="tile dark"><Arch /></div>
+          <div className="keep-tiles">
+            <div className="tile image-tile kb-tile">
+              <KeepsakeBoxMotion />
+            </div>
+            <div className="tile image-tile">
+              <img
+                src={dressHandkerchief}
+                alt="Ivory fabric handkerchief with delicate floral embroidery and lace edging."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </section>
